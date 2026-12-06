@@ -29,8 +29,16 @@ class ClientController extends Controller
     public function store(Request $request, Item $item): RedirectResponse
     {
         abort_if($request->user()->is_admin, 403);
-        $data = $request->validate(['check_in' => ['required', 'date', 'after_or_equal:today'], 'nights' => ['required', 'integer', 'min:1', 'max:4294967295']]);
-        RequestRecord::create($data + ['user_id' => $request->user()->id, 'item_id' => $item->id, 'item_title' => $item->title, 'status' => 'Подтверждено']);
+        $data = $request->validate([
+            'check_in' => ['required', 'date', 'after_or_equal:today'],
+            'nights' => ['required', 'integer', 'min:1', 'max:4294967295'],
+        ]);
+        RequestRecord::create($data + [
+            'user_id' => $request->user()->id,
+            'item_id' => $item->id,
+            'item_title' => $item->title,
+            'status' => 'Подтверждено',
+        ]);
 
         return redirect()->route('home')->with('success', 'Бронирование оформлено.');
     }
